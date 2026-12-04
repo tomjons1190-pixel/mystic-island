@@ -1,0 +1,21 @@
+name: Get ALF file
+
+on:
+  workflow_dispatch:
+
+jobs:
+  request-alf:
+    runs-on: ubuntu-latest
+    container:
+      image: unityci/editor:ubuntu-2022.3.40f1-android-3
+    steps:
+      - name: Generate manual activation file
+        run: |
+          unity-editor -quit -batchmode -nographics -logFile /dev/stdout -createManualActivationFile || true
+          ls -la
+
+      - name: Upload ALF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnityActivationRequest
+          path: "*.alf"
